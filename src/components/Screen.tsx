@@ -1,6 +1,7 @@
 import React, { type PropsWithChildren } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { colors, spacing } from '../theme';
+import { adaptive } from '@toss/tds-colors';
+import { spacing } from '../theme';
 
 interface ScreenProps {
   scrollable?: boolean;
@@ -24,7 +25,7 @@ export function Screen({ children, scrollable = true }: PropsWithChildren<Screen
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: adaptive.background,
   },
   scrollContent: {
     paddingHorizontal: spacing.xl,

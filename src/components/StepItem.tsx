@@ -1,6 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, typography } from '../theme';
+import { StyleSheet, View } from 'react-native';
+import { Txt } from '@toss/tds-react-native';
+import { adaptive } from '@toss/tds-colors';
+import { brand, spacing } from '../theme';
 
 interface StepItemProps {
   index: number;
@@ -14,13 +16,19 @@ export function StepItem({ index, title, description, isLast = false }: StepItem
     <View style={styles.row}>
       <View style={styles.indicatorColumn}>
         <View style={styles.bullet}>
-          <Text style={styles.bulletText}>{index}</Text>
+          <Txt typography="t7" fontWeight="bold" color="#FFFFFF">
+            {String(index)}
+          </Txt>
         </View>
         {!isLast && <View style={styles.line} />}
       </View>
       <View style={[styles.content, isLast && styles.lastContent]}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.description}>{description}</Text>
+        <Txt typography="t5" fontWeight="bold" color={adaptive.grey900} style={styles.title}>
+          {title}
+        </Txt>
+        <Txt typography="t7" color={adaptive.grey700}>
+          {description}
+        </Txt>
       </View>
     </View>
   );
@@ -38,19 +46,14 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: colors.primary,
+    backgroundColor: brand.primary,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  bulletText: {
-    color: colors.textOnPrimary,
-    fontSize: 14,
-    fontWeight: '700',
   },
   line: {
     width: 2,
     flex: 1,
-    backgroundColor: colors.divider,
+    backgroundColor: adaptive.hairlineBorder,
     marginVertical: spacing.xs,
   },
   content: {
@@ -61,13 +64,7 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
   title: {
-    ...typography.subtitle,
-    color: colors.textPrimary,
     marginBottom: 4,
     marginTop: 2,
-  },
-  description: {
-    ...typography.body,
-    color: colors.textSecondary,
   },
 });

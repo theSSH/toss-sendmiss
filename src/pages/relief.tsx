@@ -1,11 +1,11 @@
 import { createRoute } from '@granite-js/react-native';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Card } from '../components/Card';
+import { StyleSheet, View } from 'react-native';
+import { Border, ListHeader, ListRow, Txt } from '@toss/tds-react-native';
+import { adaptive } from '@toss/tds-colors';
 import { Screen } from '../components/Screen';
-import { SectionHeading } from '../components/SectionHeading';
 import { emergencyContacts, reliefSections } from '../data/sendmiss';
-import { colors, radius, spacing, typography } from '../theme';
+import { brand, radius, spacing } from '../theme';
 
 export const Route = createRoute('/relief', {
   component: ReliefPage,
@@ -14,27 +14,54 @@ export const Route = createRoute('/relief', {
 function ReliefPage() {
   return (
     <Screen>
-      <SectionHeading
-        title="반환지원제도"
-        subtitle="예금보험공사(KDIC)가 잘못 보낸 돈의 회수를 도와주는 제도예요."
-        spacingTop={0}
+      <ListHeader
+        title={
+          <ListHeader.TitleParagraph size={20} color={adaptive.grey900}>
+            반환지원제도
+          </ListHeader.TitleParagraph>
+        }
+        upper={
+          <ListHeader.DescriptionParagraph>
+            예금보험공사(KDIC)가 잘못 보낸 돈의 회수를 도와주는 제도예요.
+          </ListHeader.DescriptionParagraph>
+        }
       />
 
       <View style={styles.list}>
         {reliefSections.map((section) => (
-          <Card key={section.heading} style={styles.section}>
-            <Text style={styles.sectionTitle}>{section.heading}</Text>
-            <Text style={styles.sectionBody}>{section.body}</Text>
-          </Card>
+          <View key={section.heading} style={styles.section}>
+            <Txt typography="t5" fontWeight="bold" color={adaptive.grey900} style={styles.sectionTitle}>
+              {section.heading}
+            </Txt>
+            <Txt typography="t7" color={adaptive.grey700}>
+              {section.body}
+            </Txt>
+          </View>
         ))}
       </View>
 
-      <SectionHeading title="긴급 연락처" />
+      <View style={styles.contactsHeader}>
+        <ListHeader
+          title={
+            <ListHeader.TitleParagraph size={17} color={adaptive.grey900}>
+              긴급 연락처
+            </ListHeader.TitleParagraph>
+          }
+        />
+      </View>
+
       <View style={styles.contacts}>
-        {emergencyContacts.map((contact) => (
-          <View key={contact.label} style={styles.contactRow}>
-            <Text style={styles.contactLabel}>{contact.label}</Text>
-            <Text style={styles.contactValue}>{contact.value}</Text>
+        {emergencyContacts.map((contact, idx) => (
+          <View key={contact.label}>
+            <ListRow
+              contents={<ListRow.Texts type="1RowTypeA" top={contact.label} />}
+              right={
+                <Txt typography="t5" fontWeight="bold" color={brand.primary}>
+                  {contact.value}
+                </Txt>
+              }
+            />
+            {idx < emergencyContacts.length - 1 ? <Border type="full" /> : null}
           </View>
         ))}
       </View>
@@ -44,42 +71,24 @@ function ReliefPage() {
 
 const styles = StyleSheet.create({
   list: {
-    gap: spacing.md,
+    marginTop: spacing.lg,
   },
   section: {
+    backgroundColor: adaptive.greyBackground,
+    borderRadius: radius.lg,
+    padding: spacing.xl,
     marginBottom: spacing.md,
   },
   sectionTitle: {
-    ...typography.subtitle,
-    color: colors.textPrimary,
     marginBottom: spacing.xs,
   },
-  sectionBody: {
-    ...typography.body,
-    color: colors.textSecondary,
+  contactsHeader: {
+    marginTop: spacing.xl,
   },
   contacts: {
-    backgroundColor: colors.surface,
+    backgroundColor: adaptive.greyBackground,
     borderRadius: radius.lg,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  contactRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.divider,
-  },
-  contactLabel: {
-    ...typography.body,
-    color: colors.textSecondary,
-    flex: 1,
-    marginRight: spacing.md,
-  },
-  contactValue: {
-    ...typography.subtitle,
-    color: colors.primary,
+    paddingHorizontal: spacing.sm,
+    marginHorizontal: -spacing.sm,
   },
 });

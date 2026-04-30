@@ -23,9 +23,12 @@
 | `/report`   | 신고 방법 4단계 + 빠른 회수 팁           |
 | `/relief`   | 반환지원제도 안내 + 긴급 연락처          |
 | `/faq`      | 자주 묻는 질문 6개 (펼침/접힘)           |
+| `/privacy`  | 개인정보 처리방침 (10개 섹션)            |
 
-데이터는 모두 `src/data/sendmiss.ts`의 정적 더미 데이터로 시작합니다.
-이후 KDIC API 또는 자체 백엔드 연동 시 동일 인터페이스로 교체할 수 있도록 설계했어요.
+UI는 모두 **TDS (`@toss/tds-react-native`)** 컴포넌트로 작성됐고
+(Top, ListRow, ListHeader, Border, Txt 등), 데이터는 `src/data/sendmiss.ts`의
+정적 더미 데이터로 시작합니다. 이후 KDIC API 또는 자체 백엔드 연동 시
+동일 인터페이스로 교체할 수 있도록 설계했어요.
 
 ## 로컬 실행
 
@@ -37,8 +40,40 @@ npm run lint         # 린트
 npm run build        # .ait 번들 생성 (콘솔 업로드용)
 ```
 
-테스트는 Granite 테스트 앱(iOS Simulator / Android Emulator)을 띄운 뒤
-`Open Dev Server`에서 dev 서버 주소를 입력해 확인합니다.
+## 미리보기 (3가지 경로)
+
+Granite은 React Native 기반이라 **웹 미리보기는 지원하지 않아요.** 화면을 직접 보려면
+다음 중 하나가 필요해요.
+
+### 1. Android 폰 (Mac 필요 없음, 가장 빠름)
+
+1. 폰 설정 → 보안 → "알 수 없는 앱 설치" 허용
+2. [granite GitHub Releases](https://github.com/toss/granite/releases)에서
+   `granite_android.zip` 다운로드 → 압축 해제 → APK를 폰으로 옮겨서 설치
+3. PC에서 `npm run dev` 실행 → 콘솔에 표시되는 dev 서버 URL 확인
+   (예: `http://192.168.x.x:8081`)
+4. 폰의 Granite Test App 실행 → "Open Dev Server" → dev 서버 URL 입력
+
+PC와 폰이 같은 Wi-Fi에 있어야 해요. 또는 USB 연결 후
+`adb reverse tcp:8081 tcp:8081`로 USB 터널을 열 수 있어요.
+
+### 2. iOS Simulator (Mac + Xcode 필요)
+
+1. [granite GitHub Releases](https://github.com/toss/granite/releases)에서
+   `granite_ios.zip` 다운로드 → 압축 해제
+2. `.app` 파일을 실행 중인 iOS Simulator 창으로 드래그해 설치
+3. `npm run dev` 실행 후 시뮬레이터에서 Granite Test App 열기 →
+   "Open Dev Server" → 자동 연결 (localhost)
+
+### 3. 콘솔 업로드 후 토스 앱에서 QR 테스트 (가장 실제와 가까움)
+
+토스 콘솔에 앱을 등록하고 `.ait` 빌드를 업로드하면, 검토 요청 전에 **QR 코드 테스트
+모드**로 실제 토스 앱 안에서 미리볼 수 있어요. 테스트 환경 도메인은
+`https://<appName>.private-apps.tossmini.com` 으로 분리돼 있어 라이브와 안전하게
+구분돼요. (검토 요청 버튼은 테스트 1회 이상 완료해야 활성화)
+
+> **현 상태**: 콘솔에 아직 등록하지 않았으므로 옵션 3은 사용 불가. 가장 빠른 길은
+> **옵션 1 (Android 폰)** 입니다.
 
 ## 프로젝트 구조
 
@@ -51,12 +86,13 @@ npm run build        # .ait 번들 생성 (콘솔 업로드용)
 │   ├── report.tsx
 │   ├── relief.tsx
 │   ├── faq.tsx
+│   ├── privacy.tsx
 │   └── _404.tsx
 ├── src/
-│   ├── _app.tsx             # 마이크로서비스 엔트리
-│   ├── theme.ts             # 디자인 토큰 (color/spacing/typography/radius)
-│   ├── components/          # 공유 UI (Screen/Card/MenuRow/StepItem/SectionHeading)
-│   ├── data/sendmiss.ts     # 정적 더미 데이터
+│   ├── _app.tsx             # TDSProvider 로 감싼 마이크로서비스 엔트리
+│   ├── theme.ts             # 브랜드 컬러 토큰
+│   ├── components/          # Screen / Notice / StepItem
+│   ├── data/sendmiss.ts     # 정적 더미 데이터 (개인정보 처리방침 포함)
 │   ├── pages/               # 실제 화면 구현
 │   └── router.gen.ts        # 자동 생성 라우터 타입
 └── assets/icon.png          # 600x600 placeholder 로고 (브랜드 컬러 #3D8BFD)
